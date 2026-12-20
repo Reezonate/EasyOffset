@@ -9,10 +9,16 @@ internal class RoomOffsetPanel : ReeUIComponentV2 {
 
     protected override void OnInitialize() {
         PluginConfig.AdjustmentModeChangedEvent += OnAdjustmentModeChanged;
+        PluginConfig.BaseGameRoomCenterChangedEvent += UpdateRoomCenter;
         RoomOffsetAdjustmentModeManager.OnHmdPositionChangedEvent += OnHmdPositionChanged;
         OnAdjustmentModeChanged(PluginConfig.AdjustmentMode);
         OnHmdPositionChanged(Vector3.zero);
-        UpdateRoomCenter();
+    }
+
+    protected override void OnDispose() {
+        PluginConfig.AdjustmentModeChangedEvent -= OnAdjustmentModeChanged;
+        PluginConfig.BaseGameRoomCenterChangedEvent -= UpdateRoomCenter;
+        RoomOffsetAdjustmentModeManager.OnHmdPositionChangedEvent -= OnHmdPositionChanged;
     }
 
     #endregion
@@ -21,6 +27,7 @@ internal class RoomOffsetPanel : ReeUIComponentV2 {
 
     private void OnAdjustmentModeChanged(AdjustmentMode adjustmentMode) {
         RoomOffsetPanelActive = adjustmentMode == AdjustmentMode.RoomOffset;
+        UpdateRoomCenter();
     }
 
     private void UpdateRoomCenter() {

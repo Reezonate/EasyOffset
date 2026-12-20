@@ -19,6 +19,12 @@ namespace EasyOffset {
         private GameObject oculusQuest2Right;
 
         [SerializeField]
+        private GameObject oculusQuest3Left;
+
+        [SerializeField]
+        private GameObject oculusQuest3Right;
+
+        [SerializeField]
         private GameObject riftSLeft;
 
         [SerializeField]
@@ -123,11 +129,11 @@ namespace EasyOffset {
 
         [CanBeNull]
         private GameObject GetPrefab(ControllerType controllerType, bool isLeft) {
-            return null;
             switch (controllerType) {
                 case ControllerType.None: return null;
                 case ControllerType.ValveIndex: return isLeft ? valveIndexLeft : valveIndexRight;
                 case ControllerType.OculusQuest2: return isLeft ? oculusQuest2Left : oculusQuest2Right;
+                case ControllerType.OculusQuest3: return isLeft ? oculusQuest3Left : oculusQuest3Right;
                 case ControllerType.OculusRiftS: return isLeft ? riftSLeft : riftSRight;
                 case ControllerType.OculusCV1: return isLeft ? oculusCV1Left : oculusCV1Right;
                 case ControllerType.HtcVive: return vive;

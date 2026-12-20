@@ -3,6 +3,7 @@ namespace EasyOffset {
         None,
         ValveIndex,
         OculusQuest2,
+        OculusQuest3,
         OculusRiftS,
         OculusCV1,
         HtcVive,

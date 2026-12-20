@@ -16,11 +16,16 @@ internal class VRControllerUpdatePatch {
         VRController __instance,
         IVRPlatformHelper ____vrPlatformHelper,
         ref Vector3 ____lastTrackedPosition,
-        ref Quaternion ____lastTrackedRotation
+        ref Quaternion ____lastTrackedRotation,
+        ref bool ____poseValid,
+        ref int ____poseFrame
     ) {
         if (PluginConfig.IsDeviceless && !PluginConfig.EnabledForDeviceless) return true;
 
-        if (____vrPlatformHelper.GetNodePose(__instance.node, __instance.nodeIndex, out var pos, out var rot)) {
+        ____poseValid = ____vrPlatformHelper.GetNodePose(__instance.node, __instance.nodeIndex, out var pos, out var rot);
+        ____poseFrame = Time.frameCount;
+
+        if (____poseValid) {
             ____lastTrackedPosition = pos;
             ____lastTrackedRotation = rot;
         } else {

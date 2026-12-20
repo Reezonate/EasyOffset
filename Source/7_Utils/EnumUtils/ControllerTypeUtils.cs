@@ -42,6 +42,7 @@ namespace EasyOffset {
                 ControllerType.None => "None",
                 ControllerType.ValveIndex => "Valve Index",
                 ControllerType.OculusQuest2 => "Quest 2",
+                ControllerType.OculusQuest3 => "Quest 3",
                 ControllerType.OculusRiftS => "RiftS/Quest",
                 ControllerType.OculusCV1 => "CV1",
                 ControllerType.HtcVive => "HTC Vive",

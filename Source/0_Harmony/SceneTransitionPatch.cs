@@ -11,7 +11,7 @@ namespace EasyOffset;
 internal static class SceneTransitionPatch {
     [UsedImplicitly]
     private static void Prefix(
-        ScenesTransitionSetupDataSO newScenesTransitionSetupData,
+        ScenesTransitionSetupData newScenesTransitionSetupData,
         IReadOnlyList<string> scenesToPresent,
         ScenePresentType presentType,
         IReadOnlyList<string> scenesToDismiss,
@@ -20,7 +20,8 @@ internal static class SceneTransitionPatch {
         bool canTriggerGarbageCollector,
         ref Action afterMinDurationCallback,
         Action<DiContainer> extraBindingsCallback,
-        Action<DiContainer> finishCallback
+        Action<DiContainer> finishCallback,
+        bool shouldReclaimMemory
     ) {
         foreach (var sceneName in scenesToPresent) {
             if (!sceneName.Equals("MainMenu")) continue;

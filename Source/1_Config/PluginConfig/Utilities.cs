@@ -16,11 +16,7 @@ public static partial class PluginConfig {
         get => _vrPlatformHelper;
         set {
             _vrPlatformHelper = value;
-            IsDeviceless = value.vrPlatformSDK switch {
-                VRPlatformSDK.OpenXR => false,
-                VRPlatformSDK.Oculus => false,
-                _ => true
-            };
+            IsDeviceless = value is DevicelessVRHelper;
             VRPlatformHelperChangedEvent?.Invoke(value);
         }
     }
@@ -33,13 +29,18 @@ public static partial class PluginConfig {
 
     public static SettingsApplicatorSO SettingsApplicator { private get; set; }
 
+    public static IXRSystemState XRSystemState { private get; set; }
+
     public static float BaseGameAudioVolume => MainSettingsManager.settings.audio.volume;
+
+    public static event Action BaseGameRoomCenterChangedEvent;
 
     public static Vector3 BaseGameRoomCenter {
         get => MainSettingsManager.settings.room.center;
         set {
             MainSettingsManager.settings.room.center = value;
             ApplyRoomSettings();
+            BaseGameRoomCenterChangedEvent?.Invoke();
         }
     }
 
@@ -72,7 +73,7 @@ public static partial class PluginConfig {
     }
 
     private static void ApplyControllerSettings() {
-        VRPlatformHelper?.RefreshControllersReference();
+        XRSystemState?.RefreshControllersReference();
     }
 
     #endregion

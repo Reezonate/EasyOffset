@@ -11,7 +11,7 @@ internal static class VRControllerGetControllerOffsetPatch {
             new[] {
                 typeof(IVRPlatformHelper),
                 typeof(VRControllerTransformOffset),
-                typeof(XRNode).MakeByRefType(),
+                typeof(XRNode),
                 typeof(Pose).MakeByRefType()
             }
         );
@@ -25,7 +25,7 @@ internal static class VRControllerGetControllerOffsetPatch {
     private static bool Prefix(
         IVRPlatformHelper vrPlatformHelper,
         VRControllerTransformOffset transformOffset,
-        ref XRNode node,
+        XRNode node,
         out Pose poseOffset
     ) {
         poseOffset = Pose.identity;

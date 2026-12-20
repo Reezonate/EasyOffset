@@ -35,7 +35,7 @@ namespace EasyOffset {
         };
 
         private static readonly Dictionary<ControllerButton, string> ValveIndexButtons = new() {
-            [ControllerButton.PrimaryButton] = "B button"
+            [ControllerButton.PrimaryButton] = "A button"
         };
 
         private static readonly Dictionary<ControllerButton, string> ViveButtons = new() {
@@ -61,6 +61,7 @@ namespace EasyOffset {
                     return ControllerButton.PrimaryButton;
 
                 case ControllerType.OculusQuest2:
+                case ControllerType.OculusQuest3:
                 case ControllerType.OculusRiftS:
                 case ControllerType.OculusCV1:
                 case ControllerType.Pico4:
@@ -94,6 +95,7 @@ namespace EasyOffset {
                     return PicoButtons;
 
                 case ControllerType.OculusQuest2:
+                case ControllerType.OculusQuest3:
                 case ControllerType.OculusRiftS:
                 case ControllerType.OculusCV1:
                     return OculusButtons;
